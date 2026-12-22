@@ -13,6 +13,8 @@ var async = require("async");
  * For more info on Sails models, see:
  * http://sailsjs.org/#/documentation/concepts/ORM
  */
+require('../anchor-compat');
+
 module.exports.models = {
     /***************************************************************************
      *                                                                          *
