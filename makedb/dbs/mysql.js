@@ -4,7 +4,7 @@
 
 'use strict'
 
-var mysql = require("../../node_modules/sails-mysql/node_modules/mysql");
+var mysql = require(require.resolve("mysql", {paths: [require.resolve("sails-mysql")]}));
 var dbConf = require("../../config/connections");
 var URL = require('url');
 var _ = require('lodash');

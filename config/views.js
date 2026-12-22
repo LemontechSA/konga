@@ -1,5 +1,22 @@
 'use strict';
 
+const path = require('path');
+const ejs = require('ejs');
+
+const layoutPath = path.join(__dirname, '..', 'views', 'layout.ejs');
+
+/**
+ * Renders a view inside views/layout.ejs, unless the view sets `layout: false`. It replaces the
+ * layout support built into sails, which needs `ejs-locals` and the vulnerable ejs 0.8.
+ */
+function renderWithLayout(file, options, cb) {
+  ejs.renderFile(file, options, {}, function (err, html) {
+    if (err || options.layout === false) return cb(err, html);
+
+    ejs.renderFile(layoutPath, Object.assign({}, options, {body: html}), {}, cb);
+  });
+}
+
 /**
  * View Engine Configuration
  * (sails.config.views)
@@ -29,7 +46,11 @@ module.exports.views = {
    * https://github.com/balderdashy/sails-wiki/blob/0.9/config.views.md#engine *
    *                                                                           *
    ****************************************************************************/
-  engine: 'ejs',
+  engine: {
+    name: 'ejs',
+    ext: 'ejs',
+    fn: renderWithLayout
+  },
 
   /****************************************************************************
    *                                                                           *
@@ -72,7 +93,8 @@ module.exports.views = {
    * layout: 'layouts/internal'                                                *
    *                                                                           *
    ****************************************************************************/
-  layout: 'layout',
+  // Applied by renderWithLayout. Setting it here makes sails load `ejs-locals`.
+  layout: false,
 
   /****************************************************************************
    *                                                                           *
