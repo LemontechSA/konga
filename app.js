@@ -39,7 +39,7 @@ try {
 // Validate node version
 const Utils = require('./api/services/Utils');
 if(!Utils.isRuntimeVersionSupported()) {
-  sails.log.error("Incompatible Node.js version. Please make sure that you have Node.js >= 8 installed.")
+  sails.log.error("Incompatible Node.js version. Please make sure that you have Node.js >= 20 installed.")
   process.exit(1);
 }
 
@@ -62,6 +62,8 @@ try {
     };
   }
 }
+
+require("./pg-compat");
 
 require("./makedb")(function (err) {
   if (err) {

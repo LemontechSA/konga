@@ -44,7 +44,7 @@ or `konga:legacy` from docker hub instead.
 
 ## Prerequisites
 - A running [Kong installation](https://getkong.org/) 
-- Nodejs >= 8, <= 12.x (12.16 LTS is recommended)
+- Nodejs >= 20 (22 LTS is recommended)
 - Npm
 
 ## Used libraries

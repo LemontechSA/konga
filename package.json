@@ -22,7 +22,7 @@
     "grunt-contrib-concat": "^1.0.1",
     "grunt-contrib-copy": "^1.0.0",
     "grunt-contrib-cssmin": "^2.2.1",
-    "grunt-contrib-jst": "^1.0.0",
+    "grunt-contrib-jst": "^2.0.0",
     "grunt-contrib-uglify-es": "^3.3.0",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-sails-linker": "~0.10.1",
@@ -36,7 +36,7 @@
     "mkdirp": "^0.5.5",
     "moment": "^2.29.4",
     "node-cron": "^1.2.1",
-    "nodemailer": "^9.1.1",
+    "nodemailer": "^10.1.4",
     "nodemailer-mailgun-transport": "^2.1.5",
     "passport": "^0.6.0",
     "passport-ldapauth": "^2.1.4",
@@ -51,7 +51,7 @@
     "sendmail": "^1.6.1",
     "socket.io-redis": "^6.1.1",
     "unirest": "https://codeload.github.com/pantsel/unirest-nodejs/tar.gz/6a2876b58095aab916dd4e0d84e86b8bd0388b63",
-    "uuid": "^9.0.1",
+    "uuid": "^11.1.1",
     "validator": "^13.15.22",
     "sass": "1.55.0"
   },
@@ -80,6 +80,8 @@
     "underscore": "^1.13.8",
     "underscore.string": "^3.3.5",
     "semver@<5.7.3": "5.7.3",
+    "semver@>=7 <7.8.6": "^7.8.6",
+    "proxy-addr": "^2.0.8",
     "js-yaml": "^3.15.2",
     "grunt": "$grunt",
     "grunt-legacy-util": "^2.0.1",
@@ -124,7 +126,7 @@
     "trim-newlines": "^3.0.1",
     "form-data": "^2.5.6",
     "tough-cookie": "^4.1.3",
-    "request": "^2.88.2",
+    "request": "npm:@cypress/request@^3.0.9",
     "https-proxy-agent": "^5.0.1",
     "ws@^1": "^5.2.8",
     "express-handlebars": "^5.3.1",
@@ -134,9 +136,6 @@
     "hoek": "^4.2.1",
     "grunt-contrib-coffee": {
       "lodash": "^4.18.0"
-    },
-    "anchor": {
-      "lodash": "npm:@sailshq/lodash@3.10.7"
     },
     "barrels": {
       "lodash": "npm:@sailshq/lodash@3.10.7"
@@ -191,6 +190,18 @@
     },
     "waterline-sequel": {
       "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "uuid": "$uuid",
+    "sails": {
+      "semver": "5.7.3",
+      "anchor": "^0.11.6"
+    },
+    "sails-mongo": {
+      "lodash": "npm:@sailshq/lodash@3.10.7",
+      "validator": "$validator"
     }
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
