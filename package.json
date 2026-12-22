@@ -51,7 +51,7 @@
     "sendmail": "^1.6.1",
     "socket.io-redis": "^6.1.1",
     "unirest": "https://codeload.github.com/pantsel/unirest-nodejs/tar.gz/6a2876b58095aab916dd4e0d84e86b8bd0388b63",
-    "uuid": "^9.0.1",
+    "uuid": "^14.0.0",
     "validator": "^13.15.22",
     "sass": "1.55.0"
   },
