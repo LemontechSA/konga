@@ -1,4 +1,4 @@
-FROM node:12.16-alpine
+FROM node:12.22-alpine
 
 COPY . /app
 
@@ -6,7 +6,7 @@ WORKDIR /app
 
 RUN apk upgrade --update \
     && apk add bash git ca-certificates \
-    && npm install -g bower \
+    && npm install -g npm@8 bower \
     && npm --unsafe-perm --production install \
     && apk del git \
     && rm -rf /var/cache/apk/* \

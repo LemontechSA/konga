@@ -2,7 +2,7 @@
 
 var async = require('async');
 var _ = require('lodash');
-var uuidv4 = require('uuid/v4');
+var uuidv4 = require('uuid').v4;
 var UserSignUp = require("../events/user-events")
 
 /**
@@ -217,9 +217,17 @@ var AuthController = {
    * @param   {Response}  response    Response object
    */
   logout: function logout(request, response) {
-    request.logout();
+    // Authentication is JWT based, so there may be no session to terminate
+    if (!request.session) {
+      request.user = null;
+      return response.json(200, true);
+    }
 
-    response.json(200, true);
+    request.logout(function (err) {
+      if (err) return response.negotiate(err);
+
+      response.json(200, true);
+    });
   },
 
   /**
@@ -278,7 +286,12 @@ var AuthController = {
       }
 
 
-      request.login(user, function callback(error) {
+      // Without a session, passport does not reject a missing user by itself
+      if (!user) {
+        return response.json(401, error || {message: 'Invalid user.'});
+      }
+
+      request.login(user, {session: false}, function callback(error) {
         // If an error was thrown, redirect the user to the login which should
         // take care of rendering the error messages.
         if (error) {

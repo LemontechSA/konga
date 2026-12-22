@@ -4,7 +4,7 @@
 
 'use strict'
 
-var pg = require("../../node_modules/sails-postgresql/node_modules/pg");
+var pg = require(require.resolve("pg", {paths: [require.resolve("sails-postgresql")]}));
 var dbConf = require("../../config/connections");
 var _ = require("lodash");
 var url = require('url');

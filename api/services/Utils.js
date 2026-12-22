@@ -12,6 +12,12 @@ module.exports = {
     }
   },
 
+  getLocalAddress() {
+    const interfaces = Object.values(require('os').networkInterfaces()).flat();
+    const external = interfaces.find(i => i.family === 'IPv4' && !i.internal);
+    return external ? external.address : '127.0.0.1';
+  },
+
   isRuntimeVersionSupported() {
     const minRequiredNodeVersion = '8.0.0';
     const semver = require('semver');

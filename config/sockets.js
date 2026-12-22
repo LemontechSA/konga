@@ -45,7 +45,7 @@ module.exports.sockets = {
   adapter: process.env.SOCKET_ADAPTER || 'memory',
   host: process.env.REDIS_HOST || 'localhost',
   port: process.env.REDIS_PORT || 6379,
-  db: process.env.REDIS_DB || 'konga',
+  db: Number(process.env.REDIS_DB) || 0,
   pass: process.env.REDIS_PASS || null,
   //
   // -OR-
@@ -108,12 +108,9 @@ module.exports.sockets = {
    * app's security.                                                          *
    *                                                                          *
    ***************************************************************************/
-  // beforeConnect: function(handshake, cb) {
-  //   // `true` allows the connection
-  //   return cb(null, true);
-  //
-  //   // (`false` would reject the connection)
-  // },
+  beforeConnect: function(handshake, cb) {
+    return cb(null, true);
+  },
 
   /***************************************************************************
    *                                                                          *
