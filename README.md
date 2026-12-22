@@ -34,7 +34,7 @@ If you need to discuss anything Konga related, we have a chatroom on Gitter:
 * Monitor Node and API states using health checks.
 * Email & Slack notifications.
 * Multiple users.
-* Easy database integration (MySQL, postgresSQL, MongoDB).
+* Easy database integration (MySQL, PostgreSQL).
 
 ## Compatibility
 **From 0.14.0 onwards, Konga is ONLY compatible with Kong 1.x**
@@ -86,7 +86,7 @@ These are the general environment variables Konga uses.
 | SSL_KEY_PATH       | If you want to use SSL, this will be the absolute path to the .key file. Both `SSL_KEY_PATH` & `SSL_CRT_PATH` must be set. | -                                      | null                                         |
 | SSL_CRT_PATH       | If you want to use SSL, this will be the absolute path to the .crt file. Both `SSL_KEY_PATH` & `SSL_CRT_PATH` must be set. | -                                      | null                                         |
 | KONGA_HOOK_TIMEOUT | The time in ms that Konga will wait for startup tasks to finish before exiting the process.                                | -                                      | 60000                                        |
-| DB_ADAPTER         | The database that Konga will use. If not set, the localDisk db will be used.              | `mongo`,`mysql`,`postgres`     | -                                            |
+| DB_ADAPTER         | The database that Konga will use. If not set, the localDisk db will be used.              | `mysql`,`postgres`             | -                                            |
 | DB_URI             | The full db connection string. Depends on `DB_ADAPTER`. If this is set, no other DB related var is needed.                 | -                                      | -                                            |
 | DB_HOST            | If `DB_URI` is not specified, this is the database host. Depends on `DB_ADAPTER`.                                          | -                                      | localhost                                    |
 | DB_PORT            | If `DB_URI` is not specified, this is the database port.  Depends on `DB_ADAPTER`.                                         | -                                      | DB default.                                  |
@@ -111,8 +111,7 @@ A local persistent object store is used by default, which works great as a bundl
 The application also supports some of the most popular databases out of the box:
 
 1. MySQL
-2. MongoDB
-3. PostgresSQL
+2. PostgresSQL
 
 In order to use them, set the appropriate env vars in your `.env` file.
  
@@ -166,8 +165,6 @@ $ docker run -p 1337:1337 \
 #### To use one of the supported databases
 
 1. ##### Prepare the database
-> **Note**: You can skip this step if using the `mongo` adapter.
-
 You can prepare the database using an ephemeral container that runs the prepare command.
 
 **Args**
@@ -188,7 +185,7 @@ $ docker run --rm pantsel/konga:latest -c prepare -a {{adapter}} -u {{connection
 $ docker run -p 1337:1337 
              --network {{kong-network}} \ // optional
              -e "TOKEN_SECRET={{somerandomstring}}" \
-             -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'mongo','postgres','sqlserver'  or 'mysql'
+             -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'postgres' or 'mysql'
              -e "DB_HOST=your-db-hostname" \
              -e "DB_PORT=your-db-port" \ // Defaults to the default db port
              -e "DB_USER=your-db-user" \ // Omit if not relevant
@@ -204,7 +201,7 @@ $ docker run -p 1337:1337
  $ docker run -p 1337:1337 
               --network {{kong-network}} \ // optional
               -e "TOKEN_SECRET={{somerandomstring}}" \
-              -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'mongo','postgres','sqlserver'  or 'mysql'
+              -e "DB_ADAPTER=the-name-of-the-adapter" \ // 'postgres' or 'mysql'
               -e "DB_URI=full-connection-uri" \
               -e "NODE_ENV=production" \ // or 'development' | defaults to 'development'
               --name konga \

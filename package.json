@@ -44,10 +44,8 @@
     "rc": "^1.2.8",
     "sails": "~0.12.14",
     "sails-disk": "^0.10.10",
-    "sails-mongo": "^0.12.3",
     "sails-mysql": "^0.11.5",
     "sails-postgresql": "^0.11.4",
-    "sails-sqlserver": "^0.10.8",
     "sendmail": "^1.6.1",
     "socket.io-redis": "^6.1.1",
     "unirest": "https://codeload.github.com/pantsel/unirest-nodejs/tar.gz/6a2876b58095aab916dd4e0d84e86b8bd0388b63",
@@ -118,7 +116,6 @@
     "engine.io": "^6.6.13",
     "mysql": "^2.18.1",
     "pg": "4.5.7",
-    "bson": "^1.1.6",
     "minimatch": "$minimatch",
     "brace-expansion@^1": "^1.1.21",
     "trim": "^0.0.3",
@@ -170,9 +167,6 @@
     "sails-postgresql": {
       "lodash": "npm:@sailshq/lodash@3.10.7"
     },
-    "sails-sqlserver": {
-      "lodash": "npm:@sailshq/lodash@3.10.7"
-    },
     "sails-util": {
       "lodash": "npm:@sailshq/lodash@3.10.7"
     },
@@ -194,11 +188,47 @@
     "uuid": "$uuid",
     "sails": {
       "semver": "5.7.3",
-      "anchor": "^0.11.6"
-    },
-    "sails-mongo": {
       "lodash": "npm:@sailshq/lodash@3.10.7",
-      "validator": "$validator"
+      "anchor": {
+        ".": "^0.11.6",
+        "validator": "$validator"
+      }
+    },
+    "reportback": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-adapter": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-api": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-backend": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-controller": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-frontend": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-gruntfile": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-model": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-sails.io.js": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-views-jade": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate-views": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
+    },
+    "sails-generate": {
+      "lodash": "npm:@sailshq/lodash@3.10.7"
     }
   },
   "engines": {

@@ -50,23 +50,6 @@ module.exports.connections = {
   },
 
   /**
-   * MongoDB is the leading NoSQL database.
-   * http://en.wikipedia.org/wiki/MongoDB
-   *
-   * Run:
-   * npm install sails-mongo
-   */
-  mongo: {
-    adapter: 'sails-mongo',
-    url: process.env.DB_URI || null,
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 27017,
-    user: process.env.DB_USER ||  null,
-    password: process.env.DB_PASSWORD ||  null,
-    database: process.env.DB_DATABASE ||  'konga_database',
-  },
-
-  /**
    * PostgreSQL is another officially supported relational database.
    * http://en.wikipedia.org/wiki/PostgreSQL
    *
@@ -90,14 +73,4 @@ module.exports.connections = {
    * More adapters:
    * https://github.com/balderdashy/sails
    */
-
-  'sqlserver': {
-    adapter: 'sails-sqlserver',
-    url: process.env.DB_URI || null,
-    host: process.env.DB_HOST || 'localhost',
-    user:  process.env.DB_USER || null,
-    password: process.env.DB_PASSWORD || null,
-    port: process.env.DB_PORT || 49150,
-    database: process.env.DB_DATABASE ||'konga_database'
-  },
 };

@@ -50,7 +50,7 @@ else if(argv._[0] === 'prepare') {
   Sails.log("Preparing database...")
 
   if(!process.env.DB_ADAPTER && !argv.adapter) {
-    Sails.log.error("No db adapter defined. Set --adapter {mongo || mysql || postgres || sql-srv}")
+    Sails.log.error("No db adapter defined. Set --adapter {mysql || postgres}")
     return process.exit(1);
   }
 
